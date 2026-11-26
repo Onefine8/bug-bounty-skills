@@ -1,6 +1,6 @@
 # Bug Bounty Skills
 
-Two agent skills for hunting bugs in bounty programs, distilled from daily live hunting across email and platform programs. They are written for an AI coding agent (Claude Code, Cursor, Codex, opencode, and similar) that does the hunting, and they assume the agent never submits anything on its own.
+Ten agent skills for hunting bugs in bounty programs, distilled from daily live hunting across email and platform programs. They are written for an AI coding agent (Claude Code, Cursor, Codex, opencode, and similar) that does the hunting, and they assume the agent never submits anything on its own.
 
 ## Skills
 
@@ -8,6 +8,14 @@ Two agent skills for hunting bugs in bounty programs, distilled from daily live 
 | --- | --- |
 | `bug-bounty-specialist` | Smart-contract hunts end to end: map the attack surface, build a test matrix, run a five-check validation gate, prove reachability from attacker-only state on a local fork, and write a paste-ready draft with a quantified PoC. |
 | `web2-hunt-kit` | Web and app hunts: a recon chain, a 26-class vuln index, and a 7-Question validation gate. Complements the specialist for web and API scope. |
+| `web3-audit` | Smart-contract audit: 10 DeFi bug classes (accounting desync, access control, incomplete path, off-by-one, oracle, ERC4626, reentrancy, flash loan, signature replay, proxy), pre-dive kill signals, and a Foundry PoC template. |
+| `hunt-idor` | Hunt IDOR, built from disclosed bounty reports. |
+| `hunt-ssrf` | Hunt SSRF, including cloud-metadata, DNS-rebinding, and PDF-generator chains. |
+| `hunt-graphql` | Hunt GraphQL flaws: IDOR via node()/GID, unscoped mutations, batching-DoS, and missing field-level authz. |
+| `hunt-business-logic` | Hunt business-logic flaws with financial impact: coupon stacking, price tampering, checkout-amount trust. |
+| `hunt-race-condition` | Hunt race conditions / TOCTOU: double-spend, OTP-validate races, single-packet attacks. |
+| `hunt-auth-bypass` | Hunt auth bypass across SAML, JWT, and SSO/token-trust chains. |
+| `security-arsenal` | Payloads, bypass tables, wordlists, and the always-rejected / conditionally-valid submission tables. |
 
 ## Install
 
@@ -43,6 +51,7 @@ Or copy a skill folder by hand into your agent's skills directory:
 
 ## Attribution
 
+- `web3-audit`, `hunt-idor`, `hunt-ssrf`, `hunt-graphql`, `hunt-business-logic`, `hunt-race-condition`, `hunt-auth-bypass`, and `security-arsenal` are verbatim from [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) (MIT), commit `c5ff117`, added 2026-11-26 to complement the two original skills.
 - `web2-hunt-kit` is adapted from [Agentic-Bug-Hunter](https://github.com/awarexone/Agentic-Bug-Hunter) by AwareXone (MIT). Its vuln-class detail, payloads, and validation tables live in that repo's `web2-vuln-classes`, `security-arsenal`, and `triage-validation` skills.
 - Chaining examples referenced by the kit come from [alexbieber/Bug_Bounty_writeups](https://github.com/alexbieber/Bug_Bounty_writeups) — learn the technique, never copy a PoC.
 
